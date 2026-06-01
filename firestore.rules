@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // Artworks: anyone can read, only admin can write
+    match /artworks/{artworkId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Orders: buyer can read own, admin can read/write all
+    match /orders/{orderId} {
+      allow read: if request.auth != null && (
+        resource.data.buyerUid == request.auth.uid || isAdmin()
+      );
+      allow create: if request.auth != null;
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // Users: user can read/write own profile, admin can read all
+    match /users/{uid} {
+      allow read: if request.auth != null && (request.auth.uid == uid || isAdmin());
+      allow create: if request.auth != null && request.auth.uid == uid;
+      allow update: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Monthly reports: only admin
+    match /monthlyReports/{reportId} {
+      allow read, write: if isAdmin();
+    }
+  }
+}

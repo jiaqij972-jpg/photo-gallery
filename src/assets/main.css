@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --shadow-hanging: 0 4px 8px rgba(0,0,0,0.08), 0 12px 32px rgba(0,0,0,0.12), 0 24px 64px rgba(0,0,0,0.06);
+  --shadow-hover:   0 8px 16px rgba(0,0,0,0.10), 0 24px 56px rgba(0,0,0,0.18), 0 48px 96px rgba(0,0,0,0.08);
+  --shadow-lift:    0 2px 4px rgba(0,0,0,0.06),  0 8px 24px rgba(0,0,0,0.10),  0 16px 40px rgba(0,0,0,0.06);
+  --transition-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Noto Sans TC', sans-serif;
+  background: #f8f8f6;
+  color: #1a1a1a;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Gallery wall artwork frame shadow */
+.artwork-frame {
+  box-shadow: var(--shadow-hanging);
+  transition: box-shadow 0.6s var(--transition-smooth), transform 0.6s var(--transition-smooth);
+}
+
+.artwork-frame:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-6px) scale(1.01);
+}
+
+/* Page transition */
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.4s var(--transition-smooth), transform 0.4s var(--transition-smooth);
+}
+
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+/* Cursor */
+* { cursor: none !important; }
+.custom-cursor {
+  pointer-events: none;
+  position: fixed;
+  z-index: 9999;
+  mix-blend-mode: difference;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #ccc; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #999; }
